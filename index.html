@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affordable PG Finder for Students</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">🎓 StudentHome</a>
+            <div class="nav-menu">
+                <a href="#listings-section">Find PGs</a>
+                <a href="#auth-section" class="nav-btn">Owner Login</a>
+                <button id="logout-btn" class="btn-danger" style="display:none;" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="main-header">
+        <div class="header-container">
+            <h1>Find Affordable PGs Near Your College</h1>
+            <p>Skip the brokers. Connect directly with authentic local owners and view real student-budget rooms.</p>
+            
+            <div class="search-wrapper">
+                <input type="text" id="search-input" placeholder="Enter landmark, area, or university name...">
+                <button class="btn-search">Search</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <aside class="management-panel">
+            
+            <div id="auth-section" class="card">
+                <h3>Owner Portal</h3>
+                <p class="subtitle">Log in or create a free account to list your accommodation</p>
+                
+                <div class="form-group">
+                    <label for="auth-email">Account Email</label>
+                    <input type="email" id="auth-email" placeholder="name@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="auth-password">Password</label>
+                    <input type="password" id="auth-password" placeholder="Enter secure password">
+                </div>
+                
+                <div class="auth-actions">
+                    <button class="btn-primary" onclick="login()">Sign In</button>
+                    <button class="btn-secondary" onclick="signup()">Create Owner Account</button>
+                </div>
+                <p id="auth-error" class="error-text"></p>
+            </div>
+
+            <div id="upload-section" class="card" style="display:none;">
+                <h3>List a New PG Accommodation</h3>
+                <p class="subtitle">All inputs must feature real photos. No placeholder stock media allowed.</p>
+                
+                <form id="pg-form" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label for="pg-name">Property Name / Title</label>
+                        <input type="text" id="pg-name" placeholder="e.g., Sri Sai Boys Hostel" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pg-price">Monthly Rent (Specify charges)</label>
+                        <input type="text" id="pg-price" placeholder="e.g., ₹6,000 / month (including food)" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pg-location">Exact Location / Proximity to Campus</label>
+                        <input type="text" id="pg-location" placeholder="e.g., 200m from Engineering Block" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="file-label">Your Profile Photo (As Verified Owner):</label>
+                        <input type="file" id="owner-photo" accept="image/*" required>
+                        <small class="help-text">Accepts clear PNG, JPG formats.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="file-label">Real Interior / Room Photos:</label>
+                        <input type="file" id="pg-photos" accept="image/*" multiple required>
+                        <small class="help-text">You can select and upload multiple images at once.</small>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="btn-success">Publish Live Listing</button>
+                </form>
+                <p id="upload-status" class="status-text"></p>
+            </div>
+            
+        </aside>
+
+        <section id="listings-section" class="listings-area">
+            <div class="section-title-bar">
+                <h2>Verified Student Accommodations</h2>
+                <span class="live-indicator"><span class="dot"></span> Live Data Feed</span>
+            </div>
+            <p class="section-desc">Showing properties uploaded by logged-in local hosts. Contact details are inside.</p>
+            <hr class="divider">
+            
+            <div id="listings-gallery" class="gallery-grid">
+                <div class="fallback-loader">
+                    <p class="loading-text">Connecting to cloud database...</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Affordable PG Finder for Students. Built to run with real user database connections.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
